@@ -2,55 +2,48 @@ import streamlit as st
 import pickle
 import pandas as pd
 
-# Load model & columns
-model = pickle.load(open("model.pkl", "rb"))
-
-# Page config
+# Page config (keep at top)
 st.set_page_config(page_title="Car Price Predictor", layout="wide")
 
+# 🔥 CSS (clean & safe)
 st.markdown("""
 <style>
 
-/* FULL APP BACKGROUND */
-[data-testid="stAppViewContainer"] {
-    background-color: #ADD8E6;
-}
-
-/* TITLE */
-.title {
-    color: black !important;
+/* Center Title */
+.main-title {
+    text-align: center;
     font-size: 40px;
     font-weight: bold;
+    color: black;
 }
 
-/* ALL TEXT */
-[data-testid="stMarkdownContainer"], label, span, div {
-    color: white !important;
+/* Subtitle */
+.sub-title {
+    text-align: center;
+    font-size: 18px;
+    color: gray;
 }
 
-/* INPUT BOX TEXT */
-input, textarea {
-    color: black !important;
-}
-
-/* BUTTON */
-button {
-    background-color: black !important;
-    color: white !important;
-}
-
-/* FOOTER NAME */
+/* Footer */
 .footer-text {
     position: fixed;
     bottom: 10px;
     right: 20px;
-    color: pink !important;
+    color: pink;
     font-size: 12px;
     font-weight: bold;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+# Title
+st.markdown("<h1 style='text-align:center; color:dark blue;'>🚗 Car Price Prediction</h1>", unsafe_allow_html=True)
+st.markdown("<h4 style='text-align:center;'>By Syed Mohammed Yousuf</h4>", unsafe_allow_html=True)
+
+# Load model
+model = pickle.load(open("model.pkl", "rb"))
+columns = pickle.load(open("columns.pkl", "rb"))
 
 # Layout
 col1, col2 = st.columns(2)
@@ -86,7 +79,7 @@ for col in columns:
     if col not in input_df.columns:
         input_df[col] = 0
 
-# Encode categorical values
+# Encode categorical
 for col in columns:
     if "Brand_" in col and brand in col:
         input_df[col] = 1
@@ -97,7 +90,6 @@ for col in columns:
     if "Condition_" in col and condition in col:
         input_df[col] = 1
 
-# Reorder columns
 input_df = input_df[columns]
 
 # Prediction
@@ -120,18 +112,8 @@ if st.button("🚀 Predict Price"):
         "Condition": condition
     })
 
-# ✅ Footer (correct way, no error)
+# Footer (only once)
 st.markdown("""
-<style>
-.footer-text {
-    position: fixed;
-    bottom: 10px;
-    right: 20px;
-    color: gray;
-    font-size: 12px;
-}
-</style>
-
 <div class="footer-text">
     SYED MOHAMMED YOUSUF
 </div>
