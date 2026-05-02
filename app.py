@@ -4,7 +4,6 @@ import pandas as pd
 
 # Load model & columns
 model = pickle.load(open("model.pkl", "rb"))
-columns = pickle.load(open("columns.pkl", "rb"))
 
 # Page config
 st.set_page_config(page_title="Car Price Predictor", layout="wide")
