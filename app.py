@@ -39,7 +39,6 @@ st.markdown("""
 
 # Title
 st.markdown("<h1 style='text-align:center; color:dark blue;'>🚗 Car Price Prediction</h1>", unsafe_allow_html=True)
-st.markdown("<h4 style='text-align:center;'>
 
 # Load model
 model = pickle.load(open("model.pkl", "rb"))
